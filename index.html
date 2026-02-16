@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antigravity Workout Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="star-layer star-layer-1" aria-hidden="true"></div>
+    <div class="star-layer star-layer-2" aria-hidden="true"></div>
+    <div class="star-glow" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <header class="topbar glass">
+        <div>
+          <p class="eyebrow">Mission Control</p>
+          <h1>Antigravity Workout Planner</h1>
+        </div>
+        <nav class="desktop-nav" aria-label="Desktop navigation">
+          <button class="nav-btn active" data-nav="dashboard">Dashboard</button>
+          <button class="nav-btn" data-nav="add">Add Workout</button>
+          <button class="nav-btn" data-nav="plan">Workout Plan</button>
+          <button class="nav-btn" data-nav="progress">Progress</button>
+        </nav>
+      </header>
+
+      <main class="pages" id="pages">
+        <section class="page active" id="page-dashboard" aria-labelledby="dashboard-heading">
+          <div class="hero card glass">
+            <p class="eyebrow">Welcome Back</p>
+            <h2 id="dashboard-heading">Welcome Back, Astronaut</h2>
+            <p class="muted">Your next mission is ready. Keep your momentum in orbit.</p>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="card glass">
+              <div class="card-head">
+                <h3>Today's Workout</h3>
+              </div>
+              <div id="todayWorkout" class="today-workout"></div>
+              <button class="btn btn-primary" id="startWorkoutBtn">Start Workout</button>
+            </article>
+
+            <article class="card glass">
+              <div class="card-head">
+                <h3>Progress Summary</h3>
+              </div>
+              <div class="summary-stack" id="dashboardSummary"></div>
+            </article>
+          </div>
+
+          <div class="action-row">
+            <button class="btn btn-primary" id="dashStartBtn">Start Workout</button>
+            <button class="btn btn-secondary" id="dashViewBtn">View Plan</button>
+            <button class="btn btn-accent" id="dashAddBtn">Add Workout</button>
+          </div>
+        </section>
+
+        <section class="page" id="page-add" aria-labelledby="add-heading">
+          <article class="card glass">
+            <div class="card-head">
+              <h2 id="add-heading">Add Workout</h2>
+              <p class="muted" id="formModeLabel">Create a new training mission</p>
+            </div>
+
+            <form id="workoutForm" novalidate>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Workout Name</span>
+                  <input id="workoutName" name="name" type="text" placeholder="e.g., Zero-G HIIT" />
+                </label>
+
+                <label class="field">
+                  <span>Category</span>
+                  <select id="workoutCategory" name="category">
+                    <option value="Strength">Strength</option>
+                    <option value="Cardio">Cardio</option>
+                    <option value="Flexibility">Flexibility</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Duration (minutes)</span>
+                  <input
+                    id="workoutDuration"
+                    name="duration"
+                    type="number"
+                    min="1"
+                    value="30"
+                    placeholder="30"
+                  />
+                </label>
+
+                <label class="field">
+                  <span>Difficulty</span>
+                  <select id="workoutDifficulty" name="difficulty">
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Notes</span>
+                <textarea id="workoutNotes" name="notes" rows="4" placeholder="Optional mission notes"></textarea>
+              </label>
+
+              <p class="error-text" id="formError" role="alert"></p>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit" id="saveWorkoutBtn">Save Workout</button>
+                <button class="btn btn-secondary" type="button" id="cancelEditBtn">Cancel Edit</button>
+              </div>
+            </form>
+          </article>
+        </section>
+
+        <section class="page" id="page-plan" aria-labelledby="plan-heading">
+          <article class="card glass">
+            <div class="card-head">
+              <h2 id="plan-heading">Workout Plan</h2>
+              <p class="muted">Manage your missions and track completion.</p>
+            </div>
+
+            <div id="workoutList" class="plan-list"></div>
+          </article>
+        </section>
+
+        <section class="page" id="page-progress" aria-labelledby="progress-heading">
+          <article class="card glass">
+            <div class="card-head">
+              <h2 id="progress-heading">Progress Tracker</h2>
+              <p class="muted">Performance insights from completed workouts.</p>
+            </div>
+
+            <div class="progress-metrics" id="progressMetrics"></div>
+
+            <div class="progress-wrap">
+              <div class="progress-label-row">
+                <span>Completion Progress</span>
+                <span id="progressPercent">0%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <nav class="mobile-nav glass" aria-label="Mobile navigation">
+        <button class="mobile-nav-btn active" data-nav="dashboard">Home</button>
+        <button class="mobile-nav-btn" data-nav="add">Add</button>
+        <button class="mobile-nav-btn" data-nav="plan">Plan</button>
+        <button class="mobile-nav-btn" data-nav="progress">Progress</button>
+      </nav>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
